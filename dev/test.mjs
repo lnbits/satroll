@@ -175,12 +175,21 @@ try {
             )
             await ui.getByRole('button', {name: 'Close', exact: true}).click()
             await ui.getByRole('button', {name: 'Print', exact: true}).click()
-            await page.getByText('Print QR labels (1)?').waitFor()
+            await page.getByText('Print document?').waitFor()
             await page.getByRole('button', {name: 'OK', exact: true}).click()
-            await page
-              .frameLocator('iframe[title="QR label print preview"]')
-              .locator('svg')
-              .waitFor()
+            const printed = await page
+              .frameLocator('iframe[title="Extension print preview"]')
+              .locator('img')
+              .evaluate(image => ({
+                title: image.ownerDocument.body.textContent,
+                src: image.getAttribute('src')
+              }))
+            assert.equal(printed.title, game.title)
+            assert.ok(printed.src.startsWith('data:image/png;base64,'))
+            assert.equal(
+              await decode(Buffer.from(printed.src.split(',')[1], 'base64')),
+              decoded.replace('http:', 'lnurlp:')
+            )
             if (width === 390 && !dark) {
               const mock = await page.addInitScript(() => {
                 window.NDEFReader = class {

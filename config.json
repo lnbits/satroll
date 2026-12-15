@@ -3,7 +3,7 @@
   "name": "Satroll",
   "short_description": "Create Lightning dice links with one draw per settled bet and single-use prizes.",
   "tile": "/ext-assets/satroll/assets/icon.png",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_lnbits_version": "1.7.1",
   "extension_type": "wasm",
   "contributors": [
@@ -347,5 +347,5 @@
   "tags": [
     "gambling"
   ],
-  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. The 1.7.1 release lacks the required transaction and payment APIs."
+  "warning": "Requires LNbits dev a77b1dcedbff4c97b641d0af1b3d13457e35d28a. The 1.7.1 release lacks the required transaction and payment APIs."
 }
