@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "tables": {
+    "links": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "base_url",
+          "type": "string"
+        },
+        {
+          "name": "min_bet",
+          "type": "integer"
+        },
+        {
+          "name": "max_bet",
+          "type": "integer"
+        },
+        {
+          "name": "open_time",
+          "type": "integer"
+        },
+        {
+          "name": "multiplier",
+          "type": "number"
+        },
+        {
+          "name": "haircut",
+          "type": "number"
+        },
+        {
+          "name": "chance",
+          "type": "number"
+        },
+        {
+          "name": "disposable",
+          "type": "boolean"
+        }
+      ]
+    },
+    "bets": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "link_id",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "base_url",
+          "type": "string"
+        },
+        {
+          "name": "receipt_hash",
+          "type": "string"
+        },
+        {
+          "name": "payment_hash",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "k1",
+          "type": "string"
+        },
+        {
+          "name": "payout_hash",
+          "type": "string"
+        },
+        {
+          "name": "checking_id",
+          "type": "string"
+        },
+        {
+          "name": "amount_msat",
+          "type": "integer"
+        },
+        {
+          "name": "prize_msat",
+          "type": "integer"
+        },
+        {
+          "name": "threshold",
+          "type": "integer"
+        },
+        {
+          "name": "roll",
+          "type": "integer"
+        }
+      ]
+    },
+    "invoices": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "bet",
+          "type": "string"
+        }
+      ]
+    },
+    "checks": {
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "lnurl_id",
+          "type": "string"
+        }
+      ]
+    }
+  }
+}

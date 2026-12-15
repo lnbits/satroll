@@ -1,0 +1,351 @@
+{
+  "id": "satroll",
+  "name": "Satroll",
+  "short_description": "Create Lightning dice links with one draw per settled bet and single-use prizes.",
+  "tile": "/ext-assets/satroll/assets/icon.png",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.7.1",
+  "extension_type": "wasm",
+  "contributors": [
+    {
+      "name": "arcbtc",
+      "uri": "https://github.com/arcbtc",
+      "role": "Contributor"
+    },
+    {
+      "name": "prusnak",
+      "uri": "https://github.com/prusnak",
+      "role": "Contributor"
+    },
+    {
+      "name": "talvasconcelos",
+      "uri": "https://github.com/talvasconcelos",
+      "role": "Contributor"
+    },
+    {
+      "name": "dni",
+      "uri": "https://github.com/dni",
+      "role": "Contributor"
+    }
+  ],
+  "license": "MIT",
+  "wasm": {
+    "module": "wasm/satroll.wasm",
+    "wit": "wasm/satroll.wit",
+    "world": "satroll",
+    "exports": [
+      {
+        "name": "list-wallets",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "links",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "read-link",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-link",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "update-link",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-link",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "withdraw-check",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "display",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "bet-result",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "pay-info",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "pay-callback",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "withdraw-info",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "withdraw-callback",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "record-payment",
+        "visibility": "event",
+        "sync": true
+      },
+      {
+        "name": "reconcile",
+        "visibility": "event",
+        "sync": true
+      }
+    ]
+  },
+  "events": {
+    "onInvoicePaid": "record-payment"
+  },
+  "ui_routes": [
+    {
+      "path": "/satroll",
+      "auth": "user",
+      "entrypoint": "ui/index.html",
+      "path_params": {}
+    },
+    {
+      "path": "/satroll/{link_id}",
+      "auth": "public",
+      "entrypoint": "ui/index.html",
+      "path_params": {
+        "link_id": "link_id"
+      }
+    },
+    {
+      "path": "/satroll/win/{link_id}/{bet}",
+      "auth": "public",
+      "entrypoint": "ui/index.html",
+      "path_params": {
+        "link_id": "link_id",
+        "bet": "bet"
+      }
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/wallets",
+      "export": "list-wallets",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/links",
+      "export": "links",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/links/{link_id}",
+      "export": "read-link",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/links",
+      "export": "create-link",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "PUT",
+      "path": "/links/{link_id}",
+      "export": "update-link",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/links/{link_id}",
+      "export": "delete-link",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/withdraws/{the_hash}/{lnurl_id}",
+      "export": "withdraw-check",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "the_hash": "the_hash",
+        "lnurl_id": "lnurl_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/display/{link_id}",
+      "export": "display",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id"
+      },
+      "ownerContext": {
+        "table": "links",
+        "idParam": "link_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/result/{link_id}/{bet}",
+      "export": "bet-result",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id",
+        "bet": "bet"
+      },
+      "ownerContext": {
+        "table": "bets",
+        "idParam": "bet"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lnurlp/{link_id}",
+      "export": "pay-info",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id"
+      },
+      "ownerContext": {
+        "table": "links",
+        "idParam": "link_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lnurlp/cb/{link_id}",
+      "export": "pay-callback",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "link_id": "link_id"
+      },
+      "ownerContext": {
+        "table": "links",
+        "idParam": "link_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lnurlw/{bet}",
+      "export": "withdraw-info",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "bet": "bet"
+      },
+      "ownerContext": {
+        "table": "bets",
+        "idParam": "bet"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/lnurlw/cb/{bet}",
+      "export": "withdraw-callback",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "bet": "bet"
+      },
+      "ownerContext": {
+        "table": "bets",
+        "idParam": "bet"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Read links, bets and payout records."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Record links, bets and payout decisions."
+    },
+    {
+      "id": "ext.storage.transaction",
+      "description": "Commit the draw and reserve each payout with its unique invoice hash."
+    },
+    {
+      "id": "wallet.list",
+      "description": "Select an owned Lightning wallet."
+    },
+    {
+      "id": "utils.basic",
+      "description": "Validate invoice amounts and draw winners using random bytes."
+    },
+    {
+      "id": "wallet.create_invoice_public",
+      "description": "Create buy-in invoices for a stored bet.",
+      "policies": [
+        {
+          "table": "bets",
+          "wallet_field": "wallet"
+        }
+      ]
+    },
+    {
+      "id": "wallet.invoice_status",
+      "description": "Verify each bet before drawing."
+    },
+    {
+      "id": "wallet.pay_invoice_background",
+      "description": "Redeem a single-use prize with a wallet-specific grant."
+    },
+    {
+      "id": "wallet.payments.refresh",
+      "description": "Allow the owner to reconcile a pending payout."
+    },
+    {
+      "id": "scheduler.user",
+      "description": "Check pending payouts once per minute without resending.",
+      "policies": [
+        {
+          "handler": "reconcile",
+          "cron_expression": "* * * * *",
+          "timezone": "UTC",
+          "max_jobs_per_user": 1
+        }
+      ]
+    }
+  ],
+  "tags": [
+    "gambling"
+  ],
+  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. The 1.7.1 release lacks the required transaction and payment APIs."
+}
