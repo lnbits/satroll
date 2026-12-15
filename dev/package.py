@@ -8,6 +8,9 @@ import sys
 import tomllib
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+sys.path.insert(0, os.environ["LNBITS_REGISTRY_PATH"])
+from update_version import validate_wasm_archive_layout, validate_wasm_config
+
 config = json.loads(Path("config.json").read_text())
 package = tomllib.loads(Path("Cargo.toml").read_text())["package"]
 name, version = package["name"], package["version"]
@@ -54,9 +57,6 @@ with ZipFile(path, "w") as archive:
         info = ZipInfo(f"{name}/{f.as_posix()}")
         info.external_attr = 0o100644 << 16
         archive.writestr(info, f.read_bytes(), compress_type=ZIP_DEFLATED)
-sys.path.insert(0, os.environ["LNBITS_REGISTRY_PATH"])
-from update_version import validate_wasm_archive_layout, validate_wasm_config
-
 with ZipFile(path) as archive:
     root, manifest = validate_wasm_archive_layout(archive)
     validate_wasm_config(
