@@ -1,0 +1,23 @@
+<q-expansion-item group="extras" icon="info" label="Powered by LNURL">
+  <q-card>
+    <q-card-section>
+      <p><b>Use HTTPS or Tor for public LNURLs.</b></p>
+      <p>
+        Scan the QR code in a compatible wallet and choose a bet in whole sats.
+        After payment, follow the private result link in your wallet. Keep this
+        link secret. Anyone with it can claim a winning bet.
+      </p>
+      <p>
+        The draw uses a whole number from 0 to 100 inclusive. A roll below the
+        displayed chance wins. The prize is rounded down to a whole sat.
+      </p>
+      <q-btn
+        flat
+        dense
+        color="secondary"
+        label="Awesome LNURL"
+        @click="open('https://github.com/fiatjaf/awesome-lnurl')"
+      ></q-btn>
+    </q-card-section>
+  </q-card>
+</q-expansion-item>

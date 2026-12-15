@@ -1,0 +1,51 @@
+<div class="row q-col-gutter-md justify-center">
+  <template v-if="url">
+    <div class="col-12 col-sm-6 col-md-5 col-lg-4">
+      <q-card class="q-pa-lg">
+        <q-card-section class="q-pa-none">
+          <lnurl-code
+            :url="url"
+            :prefix="bet ? 'lnurlw' : 'lnurlp'"
+            :title="bet ? 'Satsdice winnings!' : data.title"
+          ></lnurl-code>
+        </q-card-section>
+        <h2 v-if="bet" class="text-subtitle1 q-mb-sm q-mt-none">
+          {{ heading }}
+        </h2>
+      </q-card>
+    </div>
+    <div class="col-12 col-sm-6 col-md-5 col-lg-4 q-gutter-y-md">
+      <q-card>
+        <q-card-section>
+          <h6 class="text-subtitle1 q-mb-sm q-mt-none">{{ heading }}</h6>
+          <p class="q-my-none">
+            Use a LNURL compatible bitcoin wallet to play the satsdice.
+          </p>
+        </q-card-section>
+        <q-card-section class="q-pa-none">
+          <q-separator></q-separator>
+          <q-list><lnurl-help></lnurl-help></q-list>
+        </q-card-section>
+      </q-card>
+    </div>
+  </template>
+  <div v-else class="col-12 col-md-7 col-lg-6 q-gutter-y-md">
+    <q-card class="q-pa-lg text-center">
+      <q-spinner v-if="!message" size="xl"></q-spinner>
+      <h5 v-else class="q-my-none">
+        {{message}}
+        <a href="#" class="text-secondary" @click.prevent="again" v-if="done">Play again?</a>
+        <q-btn flat no-caps class="text-secondary" @click="refresh" v-else
+          >Refresh</q-btn
+        >
+      </h5>
+      <br v-if="done" />
+      <q-icon
+        v-if="done"
+        name="sentiment_dissatisfied"
+        class="text-grey sad"
+      ></q-icon>
+      <br v-if="done" />
+    </q-card>
+  </div>
+</div>

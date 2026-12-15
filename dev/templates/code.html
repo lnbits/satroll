@@ -1,0 +1,76 @@
+<div class="qrcode_lnurl__wrapper">
+  <q-tabs
+    v-model="tab"
+    dense
+    class="text-grey"
+    active-color="primary"
+    indicator-color="primary"
+    align="justify"
+    inline-label
+  >
+    <q-tab name="bech32" icon="qr_code" label="bech32"></q-tab>
+    <q-tab name="lud17" icon="link" label="url (lud17)"></q-tab>
+  </q-tabs>
+  <div class="qrcode__outer">
+    <div class="qrcode__wrapper">
+      <qrcode-vue
+        ref="qr"
+        render-as="svg"
+        :value="payload"
+        :margin="4"
+        :size="450"
+        level="Q"
+        class="rounded-borders q-mb-sm code"
+        @click="copy(payload)"
+      ></qrcode-vue>
+      <img class="qrcode__image" src="/ext-assets/satroll/assets/qr-logo.png" alt="">
+    </div>
+    <div
+      class="qrcode__buttons row q-gutter-x-sm items-center justify-end no-wrap full-width"
+    >
+      <q-btn
+        v-if="nfc"
+        flat
+        dense
+        class="text-grey"
+        icon="nfc"
+        aria-label="Write NFC tag"
+        @click="writeTag"
+      ></q-btn>
+      <q-btn
+        flat
+        dense
+        class="text-grey"
+        icon="print"
+        aria-label="Print"
+        @click="print(payload,title)"
+        ><q-tooltip>Print</q-tooltip></q-btn
+      >
+      <q-btn
+        flat
+        dense
+        class="text-grey"
+        icon="download"
+        aria-label="Save SVG"
+        @click="saveImage"
+        ><q-tooltip>Save SVG</q-tooltip></q-btn
+      >
+      <q-btn
+        flat
+        dense
+        class="text-grey"
+        icon="content_copy"
+        aria-label="Copy"
+        @click="copy(payload)"
+        ><q-tooltip>Copy</q-tooltip></q-btn
+      >
+    </div>
+  </div>
+  <q-dialog v-model="preview">
+    <q-card class="q-pa-md">
+      <p>Right-click or long-press the QR code to save the SVG image.</p>
+      <img class="code" :src="image" alt="LNURL QR code" />
+      <q-btn flat color="primary" v-close-popup>Close</q-btn>
+    </q-card>
+  </q-dialog>
+</div>
