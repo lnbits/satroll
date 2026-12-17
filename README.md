@@ -8,13 +8,13 @@ Create a public Lightning dice link with an adjustable stake, multiplier and hai
 
 ## Compatibility and installation
 
-**Requires LNbits dev [a77b1dcedbff4c97b641d0af1b3d13457e35d28a](https://github.com/lnbits/lnbits/commit/a77b1dcedbff4c97b641d0af1b3d13457e35d28a).** The numeric manifest field matches that checkout's version string. Released v1.7.1 lacks essential storage transaction, invoice status and payment refresh APIs. No stable release has been verified.
+**Requires LNbits 1.8.0-rc1 or later.** Verified against [LNbits core b8e160f74de0118bc2e0e25f7b905000c059d0a8](https://github.com/lnbits/lnbits/commit/b8e160f74de0118bc2e0e25f7b905000c059d0a8). This extension uses core support for transactional draws and payment status checks.
 
-1. Download `satroll-0.1.1.zip` and `SHA256SUMS` from [v0.1.1](https://github.com/lnbits/satroll/releases/tag/v0.1.1) and run `sha256sum -c SHA256SUMS`. The automatic GitHub source archives include development files and are unsuitable for the installer.
+1. Download `satroll-0.1.2.zip` and `SHA256SUMS` from [v0.1.2](https://github.com/lnbits/satroll/releases/tag/v0.1.2) and run `sha256sum -c SHA256SUMS`. The automatic GitHub source archives include development files and are unsuitable for the installer.
 2. On the pinned build use Extensions with a trusted WASM manifest containing the release. For a private development instance, generate a manifest as below, serve it over HTTPS and add the URL to `LNBITS_WASM_EXTENSIONS_MANIFESTS`. Restart LNbits and open Extensions.
 3. Review the permission requests, install and activate Satroll, then enable it for your account. The installer initializes empty storage. Existing Python records and URLs stay with Satsdice.
 
-Run this in a v0.1.1 checkout with the verified download in the current folder to create a private manifest.
+Run this in a v0.1.2 checkout with the verified download in the current folder to create a private manifest.
 
 ```sh
 python3 - <<'PY' > satroll-dev.json
@@ -22,12 +22,12 @@ import json
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile
-source = Path("satroll-0.1.1.zip")
+source = Path("satroll-0.1.2.zip")
 with ZipFile(source) as archive:
     release = json.loads(archive.read("satroll/config.json"))
 repo = "https://github.com/lnbits/satroll"
-release.update(repo=repo, archive=f"{repo}/releases/download/v0.1.1/{source.name}",
-               details_link="https://raw.githubusercontent.com/lnbits/satroll/v0.1.1/config.json",
+release.update(repo=repo, archive=f"{repo}/releases/download/v0.1.2/{source.name}",
+               details_link="https://raw.githubusercontent.com/lnbits/satroll/v0.1.2/config.json",
                hash=sha256(source.read_bytes()).hexdigest())
 print(json.dumps({"extensions": [release]}, indent=2))
 PY
@@ -70,7 +70,7 @@ export LNBITS_CORE_PATH="$PWD/.ci/core"
 export LNBITS_REGISTRY_PATH="$PWD/.ci/registry"
 export SATSDICE_SOURCE="$PWD/.ci/satsdice"
 git clone https://github.com/lnbits/lnbits "$LNBITS_CORE_PATH"
-git -C "$LNBITS_CORE_PATH" checkout a77b1dcedbff4c97b641d0af1b3d13457e35d28a
+git -C "$LNBITS_CORE_PATH" checkout b8e160f74de0118bc2e0e25f7b905000c059d0a8
 git clone https://github.com/lnbits/lnbits-extensions-wasm "$LNBITS_REGISTRY_PATH"
 git -C "$LNBITS_REGISTRY_PATH" checkout f8fc89e69dd1ee6c6a90f42f33405ddf7cf25687
 git clone https://github.com/lnbits/satsdice "$SATSDICE_SOURCE"
@@ -98,4 +98,4 @@ The optional `SATSDICE_SOURCE` checkout enables matching Python and WASM screens
 
 ## Releases
 
-Update matching package, config and lockfile versions and `RELEASE.md`. Review screenshots and the generated component, commit, and wait for CI on `main` to pass. Tag the exact passing commit as `v0.1.1` for this patch. Push the tag once. Actions runs the complete test suite and hands the verified ZIP and checksum directly to the release job. Compare the public downloads with that run's `verified` artifact. Publish any correction under a new patch version.
+Update matching package, config and lockfile versions and `RELEASE.md`. Review screenshots and the generated component, commit, and wait for CI on `main` to pass. Tag the exact passing commit as `v0.1.2` for this patch. Push the tag once. Actions runs the complete test suite and hands the verified ZIP and checksum directly to the release job. Compare the public downloads with that run's `verified` artifact. Publish any correction under a new patch version.
